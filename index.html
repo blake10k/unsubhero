@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unsubscribe Successful - SuiteR</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Configure Tailwind for Inter font -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        'suiter-primary': '#2563eb', // Cobalt blue for success
+                        'suiter-dark': '#1f2937',   // Dark gray for text
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+    </style>
+</head>
+<body class="font-sans bg-gray-50 min-h-screen flex items-center justify-center p-4">
+
+    <script>
+        /**
+         * Replaces the current success card with a final "Unsubscribed from All" confirmation page.
+         * Note: In a real application, this would involve an API call to update the user's subscription status.
+         */
+        function unsubscribeFromAll() {
+            // Log that the function was called
+            console.log("Attempting to process 'Unsubscribe from All'...");
+
+            const card = document.getElementById('success-card');
+            
+            // Simplified, final HTML content for "unsubscribed from all" status
+            const finalHtml = `
+                <div id="success-card" class="max-w-xl w-full bg-white shadow-2xl rounded-2xl p-8 md:p-12 text-center transform hover:scale-[1.01] transition duration-300">
+
+                    <!-- SuiteR Branding -->
+                    <h1 class="text-xl font-extrabold text-suiter-dark mb-6 tracking-tight">
+                        SuiteR
+                    </h1>
+
+                    <!-- Final Icon (Blue Checkmark for successful action) -->
+                    <div class="mx-auto w-24 h-24 bg-suiter-primary/10 rounded-full flex items-center justify-center mb-8">
+                        <!-- Checkmark SVG Icon (Lucide-style) -->
+                        <svg class="w-12 h-12 text-suiter-primary" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="20 6 9 17 4 12"></polyline>
+                        </svg>
+                    </div>
+
+                    <!-- Main Heading -->
+                    <h2 class="text-3xl md:text-4xl font-bold text-suiter-dark mb-4">
+                        You Are Fully Unsubscribed
+                    </h2>
+
+                    <!-- Confirmation Message (Updated) -->
+                    <p class="text-gray-600 text-lg mb-8 leading-relaxed">
+                        We have processed your request. You will no longer receive communications from SuiteR. Thank you!
+                    </p>
+
+                    <!-- Subscription Status List (All Red) -->
+                    <div class="bg-gray-100 p-6 rounded-xl border border-gray-200">
+                        <p class="text-sm font-semibold text-gray-700 mb-4">
+                            Email Subscription Status:
+                        </p>
+
+                        <ul class="space-y-3 text-left text-gray-700">
+                            <!-- ALL STOPPED EMAILS (Red X) -->
+                            <li class="flex items-center space-x-3">
+                                <div class="w-5 h-5 flex items-center justify-center rounded-md bg-red-100">
+                                    ❌
+                                </div>
+                                <span class="text-sm">Marketing emails.</span>
+                            </li>
+                            <li class="flex items-center space-x-3">
+                                <div class="w-5 h-5 flex items-center justify-center rounded-md bg-red-100">
+                                    ❌
+                                </div>
+                                <span class="text-sm">Essential transactions notifications.</span>
+                            </li>
+                            <li class="flex items-center space-x-3">
+                                <div class="w-5 h-5 flex items-center justify-center rounded-md bg-red-100">
+                                    ❌
+                                </div>
+                                <span class="text-sm">Account notifications.</span>
+                            </li>
+                            <li class="flex items-center space-x-3">
+                                <div class="w-5 h-5 flex items-center justify-center rounded-md bg-red-100">
+                                    ❌
+                                </div>
+                                <span class="text-sm">Service usage notifications.</span>
+                            </li>
+                        </ul>
+
+                        <!-- CTA/Links -->
+                        <div class="mt-6 pt-6 border-t border-gray-300">
+                            <!-- Changed link to open Google in a new tab for testing purposes -->
+                            <a href="https://www.suiterai.com/" target="_blank" class="inline-block w-full sm:w-auto px-6 py-3 bg-suiter-primary text-white font-medium text-sm rounded-lg shadow-md hover:bg-suiter-primary/90 transition duration-150">
+                                Go to SuiteR Dashboard
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            try {
+                if (card) {
+                    // This replaces the entire card content with the new HTML
+                    card.outerHTML = finalHtml;
+                    console.log("Successfully replaced card content. Full unsubscribe confirmed.");
+                } else {
+                    console.error("CRITICAL ERROR: Could not find the main element with ID 'success-card'.");
+                }
+            } catch (error) {
+                console.error("An error occurred during content replacement:", error);
+            }
+        }
+    </script>
+
+    <!-- Confirmation Card Container (Initial State) -->
+    <div id="success-card" class="max-w-xl w-full bg-white shadow-2xl rounded-2xl p-8 md:p-12 text-center transform hover:scale-[1.01] transition duration-300">
+
+        <!-- SuiteR Branding -->
+        <h1 class="text-xl font-extrabold text-suiter-dark mb-6 tracking-tight">
+            SuiteR
+        </h1>
+
+        <!-- Success Icon -->
+        <div class="mx-auto w-24 h-24 bg-suiter-primary/10 rounded-full flex items-center justify-center mb-8">
+            <!-- Checkmark SVG Icon (Lucide-style) -->
+            <svg class="w-12 h-12 text-suiter-primary animate-bounce" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+        </div>
+
+        <!-- Main Heading -->
+        <h2 class="text-3xl md:text-4xl font-bold text-suiter-dark mb-4">
+            You're All Set!
+        </h2>
+
+        <!-- Confirmation Message -->
+        <p class="text-gray-600 text-lg mb-8 leading-relaxed">
+            We have processed your request. You will no longer receive MARKETING communications from SuiteR. Thank you!
+        </p>
+
+        <!-- Subscription Status List -->
+        <div class="bg-gray-100 p-6 rounded-xl border border-gray-200">
+            
+            <p class="text-sm font-semibold text-gray-700 mb-4">
+                Email Subscription Status:
+            </p>
+
+            <ul class="space-y-3 text-left text-gray-700">
+                <!-- STOPPED EMAIL (Red X) -->
+                <li class="flex items-center space-x-3">
+                    <div class="w-5 h-5 flex items-center justify-center rounded-md bg-red-100">
+                        ❌
+                    </div>
+                    <span class="text-sm">Marketing emails.</span>
+                </li>
+
+                <!-- CONTINUED EMAILS (Green Check) -->
+                <li class="flex items-center space-x-3">
+                    <div class="w-5 h-5 flex items-center justify-center rounded-md bg-green-100">
+                        ✅
+                    </div>
+                    <span class="text-sm">Essential transactions notifications.</span>
+                </li>
+                <li class="flex items-center space-x-3">
+                    <div class="w-5 h-5 flex items-center justify-center rounded-md bg-green-100">
+                        ✅
+                    </div>
+                    <span class="text-sm">Account notifications.</span>
+                </li>
+                <li class="flex items-center space-x-3">
+                    <div class="w-5 h-5 flex items-center justify-center rounded-md bg-green-100">
+                        ✅
+                    </div>
+                    <span class="text-sm">Service usage notifications.</span>
+                </li>
+            </ul>
+
+            <!-- CTA/Links -->
+            <div class="flex flex-col justify-center items-center gap-3 mt-6 pt-6 border-t border-gray-300">
+                <!-- Primary Button (Target set to _blank to bypass potential iframe navigation restrictions) -->
+                <a href="https://www.suiterai.com/" target="_blank" class="inline-block w-full sm:w-auto px-6 py-3 bg-suiter-primary text-white font-medium text-sm rounded-lg shadow-md hover:bg-suiter-primary/90 transition duration-150">
+                    Go to SuiteR Dashboard
+                </a>
+
+                <!-- Secondary/Destructive Button (Triggers full unsubscribe) -->
+                <button type="button" onclick="unsubscribeFromAll()" class="inline-block w-full sm:w-auto px-6 py-3 text-red-600 font-medium text-sm rounded-lg hover:bg-red-50 transition duration-150">
+                    Unsubscribe from All
+                </button>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
